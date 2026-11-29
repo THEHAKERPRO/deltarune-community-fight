@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DELTARUNE Community Fight</title>
+
   <style>
     * {
       box-sizing: border-box;
@@ -12,533 +13,388 @@
 
     body {
       margin: 0;
-      background: #10091b;
+      padding: 20px;
+      background: #160b2b;
       color: white;
       font-family: Arial, sans-serif;
       text-align: center;
-    }
-
-    header {
-      padding: 22px 10px;
-      background: #211331;
-      border-bottom: 3px solid #873bd1;
     }
 
     h1 {
-      color: #d7a5ff;
+      color: #d6a5ff;
       font-size: 25px;
     }
 
-    main {
-      padding: 45px 20px;
+    .game {
+      max-width: 500px;
+      margin: auto;
     }
 
-    .heart {
-      color: #ff3158;
-      font-size: 65px;
-    }
-
-    h2 {
-      font-size: 28px;
-    }
-
-    p {
-      color: #cbbbdc;
-      line-height: 1.6;
-    }
-
-    button {
-      background: #873bd1;
-      color: white;
-      border: none;
-      padding: 15px 25px;
-      border-radius: 8px;
-      font-size: 16px;
+    .boss-face {
+      font-size: 55px;
       margin: 10px;
     }
 
-    .menu {
-      margin-top: 35px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
+    #phase {
+      color: #ffcf5c;
+      font-weight: bold;
     }
 
-    .menu div {
-      background: #2b1c3e;
-      padding: 22px 8px;
-      border: 1px solid #69408d;
-      border-radius: 10px;
-    }
-
-    footer {
-      color: #9c83b5;
-      padding: 25px;
-      font-size: 12px;
-    }
-  </style>
-</head>
-<body>
-
-  <header>
-    <h1>DELTARUNE COMMUNITY FIGHT</h1>
-  </header>
-
-  <main>
-    <div class="heart">♥</div>
-    <h2>CREATE YOUR OWN BATTLE</h2>
-
-    <p>
-      Diseña tus propios jefes,<br>
-      crea ataques y comparte combates.
-    </p>
-
-    <button>CREAR COMBATE</button>
-
-    <div class="menu">
-      <div>⚔️<br>Combates</div>
-      <div>🎨<br>Editor</div>
-      <div>👥<br>Comunidad</div>
-      <div>🎵<br>Música</div>
-    </div>
-  </main>
-
-  <footer>
-    PROYECTO FAN NO OFICIAL
-  </footer>
-
-</body>
-</html>
-
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DELTARUNE Community Fight</title>
-
-  <style>
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      background: #10091b;
-      color: white;
-      font-family: Arial, sans-serif;
-      text-align: center;
-    }
-
-    header {
-      padding: 18px 10px;
-      background: #211331;
-      border-bottom: 3px solid #873bd1;
-    }
-
-    h1 { color: #d7a5ff; font-size: 20px; }
-
-    main { padding: 15px 10px; }
-
-    .boss-face { font-size: 48px; }
-
-    .health-background {
+    .health-container {
       width: 100%;
-      max-width: 380px;
-      height: 17px;
-      margin: auto;
-      background: #444;
+      height: 18px;
+      background: #555;
       border: 2px solid white;
+      margin: 10px 0;
     }
 
-    #health {
+    #healthBar {
       width: 100%;
       height: 100%;
-      background: #ff3158;
+      background: #ff3333;
+      transition: width 0.2s;
     }
 
-    .arena {
+    #arena {
       width: 100%;
-      max-width: 380px;
-      margin: 15px auto;
-      border: 4px solid white;
-      background: black;
-      touch-action: none;
-    }
-
-    canvas {
-      display: block;
-      width: 100%;
+      max-width: 400px;
       height: auto;
+      background: black;
+      border: 4px solid white;
+      display: block;
+      margin: 15px auto;
       touch-action: none;
     }
 
     button, select {
-      background: #873bd1;
+      background: #6b35a5;
       color: white;
-      border: 1px solid #bd8be8;
+      border: 2px solid white;
       padding: 12px;
-      border-radius: 8px;
+      margin: 5px;
+      border-radius: 7px;
       font-size: 14px;
-      margin: 4px;
     }
 
-    select { max-width: 95%; }
-
-    p { color: #cbbbdc; }
-
-    #status {
-      min-height: 24px;
-      font-weight: bold;
+    button:active {
+      background: #a56be0;
     }
 
-    footer {
-      color: #9c83b5;
-      padding: 18px;
-      font-size: 12px;
+    select {
+      max-width: 100%;
+    }
+
+    .instructions {
+      color: #cbb8e8;
+      font-size: 13px;
     }
   </style>
 </head>
 
 <body>
-<header>
-  <h1>DELTARUNE COMMUNITY FIGHT</h1>
-</header>
+  <div class="game">
+    <h1>DELTARUNE COMMUNITY FIGHT</h1>
 
-<main>
-  <h2>⚔️ TEST BOSS</h2>
-  <div class="boss-face">👾</div>
+    <div class="boss-face">👾</div>
+    <h2>JEFE DE PRUEBA</h2>
 
-  <p>VIDA DEL JEFE: <span id="health-number">100</span> / 100</p>
-  <div class="health-background">
-    <div id="health"></div>
-  </div>
+    <p id="phase">FASE 1 - INICIO</p>
 
-  <p>❤️ TUS VIDAS: <span id="lives">3</span></p>
+    <p>VIDA DEL JEFE: <span id="healthText">100</span></p>
 
-  <p>Elige el patrón de ataque:</p>
+    <div class="health-container">
+      <div id="healthBar"></div>
+    </div>
 
-  <select id="pattern">
-    <option value="rain">🌧️ Lluvia</option>
-    <option value="circle">⭕ Circular</option>
-    <option value="rays">⚡ Rayos</option>
-    <option value="zigzag">〰️ Zigzag</option>
-  </select>
+    <p>❤️ Vidas: <span id="lives">3</span></p>
 
-  <div>
-    <button onclick="bossAttack()">LANZAR ATAQUE</button>
+    <canvas id="arena" width="320" height="240"></canvas>
+
+    <p class="instructions">
+      Mueve el corazón con el dedo o el ratón para esquivar los ataques.
+    </p>
+
     <button onclick="attackBoss()">ATACAR AL JEFE</button>
+    <button onclick="bossAttack()">ATAQUE DEL JEFE</button>
+
+    <br>
+
+    <label for="pattern">Tipo de ataque:</label>
+    <br>
+
+    <select id="pattern">
+      <option value="rain">Lluvia</option>
+      <option value="circle">Círculo</option>
+      <option value="rays">Rayos</option>
+      <option value="zigzag">Zigzag</option>
+    </select>
+
+    <br>
+
     <button onclick="resetGame()">REINICIAR</button>
+
+    <p id="message"></p>
   </div>
 
-  <p>Mueve el corazón con el dedo para esquivar.</p>
+  <script>
+    const canvas = document.getElementById("arena");
+    const ctx = canvas.getContext("2d");
 
-  <div class="arena">
-    <canvas id="game" width="320" height="240"></canvas>
-  </div>
+    let heart = {
+      x: 160,
+      y: 190,
+      size: 10
+    };
 
-  <p id="status">¡El combate ha comenzado!</p>
-</main>
+    let bossHealth = 100;
+    let lives = 3;
+    let currentPhase = 1;
 
-<footer>PROYECTO FAN NO OFICIAL</footer>
+    let projectiles = [];
+    let lastAttack = 0;
+    let gameOver = false;
 
-<script>
-  const canvas = document.getElementById("game");
-  const ctx = canvas.getContext("2d");
-  const statusText = document.getElementById("status");
-  const patternSelect = document.getElementById("pattern");
+    function updatePhase() {
+      if (bossHealth > 70) {
+        currentPhase = 1;
+      } else if (bossHealth > 40) {
+        currentPhase = 2;
+      } else if (bossHealth > 0) {
+        currentPhase = 3;
+      } else {
+        currentPhase = 4;
+      }
 
-  const heart = { x: 160, y: 190 };
+      const names = {
+        1: "FASE 1 - INICIO",
+        2: "FASE 2 - ENFURECIDO",
+        3: "FASE 3 - FURIA",
+        4: "¡JEFE DERROTADO!"
+      };
 
-  let bossHealth = 100;
-  let lives = 3;
-  let projectiles = [];
-  let beams = [];
-  let lastAttack = 0;
-  let gameOver = false;
+      document.getElementById("phase").textContent =
+        names[currentPhase];
+    }
 
-  function addProjectile(x, y, vx, vy, color = "#ffffff") {
-    projectiles.push({
-      x, y, vx, vy, color, radius: 6
-    });
-  }
+    function drawHeart() {
+      ctx.fillStyle = "red";
+      ctx.font = "22px Arial";
+      ctx.textAlign = "center";
+      ctx.fillText("♥", heart.x, heart.y);
+    }
 
-  function bossAttack() {
-    if (gameOver || bossHealth <= 0) return;
+    function addProjectile(x, y, vx, vy, size = 5) {
+      let multiplier = 1;
 
-    const pattern = patternSelect.value;
+      if (currentPhase === 2) {
+        multiplier = 1.4;
+      } else if (currentPhase === 3) {
+        multiplier = 1.8;
+      }
 
-    if (pattern === "rain") {
-      // Lluvia desde la parte superior
+      projectiles.push({
+        x: x,
+        y: y,
+        vx: vx * multiplier,
+        vy: vy * multiplier,
+        size: size
+      });
+    }
+
+    function rainAttack() {
       for (let i = 0; i < 7; i++) {
         addProjectile(
-          20 + i * 46,
-          -5,
+          Math.random() * 300 + 10,
+          -10,
           0,
-          2.2,
-          "#ffffff"
+          2.5
         );
       }
-      statusText.textContent = "¡Lluvia de proyectiles!";
     }
 
-    if (pattern === "circle") {
-      // Ocho proyectiles en distintas direcciones
-      for (let i = 0; i < 8; i++) {
-        const angle = (Math.PI * 2 * i) / 8;
+    function circleAttack() {
+      for (let i = 0; i < 12; i++) {
+        let angle = (Math.PI * 2 / 12) * i;
+
         addProjectile(
           160,
-          110,
+          60,
           Math.cos(angle) * 2,
-          Math.sin(angle) * 2,
-          "#66ccff"
+          Math.sin(angle) * 2
         );
       }
-      statusText.textContent = "¡Ataque circular!";
     }
 
-    if (pattern === "rays") {
-      // Columnas de energía que bajan por la arena
-      beams.push({
-        x: 55,
-        y: -70,
-        width: 18,
-        height: 70,
-        speed: 2.5
-      });
-
-      beams.push({
-        x: 150,
-        y: -120,
-        width: 18,
-        height: 70,
-        speed: 2.5
-      });
-
-      beams.push({
-        x: 245,
-        y: -170,
-        width: 18,
-        height: 70,
-        speed: 2.5
-      });
-
-      statusText.textContent = "¡Rayos de energía!";
+    function raysAttack() {
+      for (let i = 0; i < 5; i++) {
+        addProjectile(
+          i * 65 + 30,
+          0,
+          0,
+          currentPhase === 1 ? 2.5 :
+          currentPhase === 2 ? 3.5 : 4.5,
+          7
+        );
+      }
     }
 
-    if (pattern === "zigzag") {
-      // Proyectiles que cambian de dirección
-      for (let i = 0; i < 3; i++) {
-        projectiles.push({
-          x: 65 + i * 95,
-          y: -5,
-          vx: 1.8,
-          vy: 2,
-          color: "#ffcc55",
-          radius: 7,
-          zigzag: true,
-          direction: 1
-        });
+    function zigzagAttack() {
+      for (let i = 0; i < 5; i++) {
+        addProjectile(
+          i * 60 + 20,
+          0,
+          currentPhase === 1 ? 1.8 :
+          currentPhase === 2 ? 2.5 : 3.2,
+          currentPhase === 1 ? 2 :
+          currentPhase === 2 ? 2.8 : 3.5
+        );
+      }
+    }
+
+    function bossAttack() {
+      if (gameOver) return;
+
+      const pattern =
+        document.getElementById("pattern").value;
+
+      if (pattern === "rain") {
+        rainAttack();
+      } else if (pattern === "circle") {
+        circleAttack();
+      } else if (pattern === "rays") {
+        raysAttack();
+      } else if (pattern === "zigzag") {
+        zigzagAttack();
+      }
+    }
+
+    function attackBoss() {
+      if (gameOver) return;
+
+      bossHealth = Math.max(0, bossHealth - 10);
+
+      updatePhase();
+
+      document.getElementById("healthText").textContent =
+        bossHealth;
+
+      document.getElementById("healthBar").style.width =
+        bossHealth + "%";
+
+      if (bossHealth <= 0) {
+        gameOver = true;
+        document.getElementById("message").textContent =
+          "¡HAS DERROTADO AL JEFE! 🎉";
+      }
+    }
+
+    function resetGame() {
+      bossHealth = 100;
+      lives = 3;
+      currentPhase = 1;
+      projectiles = [];
+      gameOver = false;
+      heart.x = 160;
+      heart.y = 190;
+      lastAttack = 0;
+
+      updatePhase();
+
+      document.getElementById("healthText").textContent = 100;
+      document.getElementById("healthBar").style.width = "100%";
+      document.getElementById("lives").textContent = 3;
+      document.getElementById("message").textContent = "";
+    }
+
+    function moveHeart(event) {
+      const rect = canvas.getBoundingClientRect();
+
+      const scaleX = canvas.width / rect.width;
+      const scaleY = canvas.height / rect.height;
+
+      heart.x = (event.clientX - rect.left) * scaleX;
+      heart.y = (event.clientY - rect.top) * scaleY;
+
+      heart.x = Math.max(10, Math.min(310, heart.x));
+      heart.y = Math.max(15, Math.min(230, heart.y));
+    }
+
+    canvas.addEventListener("pointerdown", moveHeart);
+    canvas.addEventListener("pointermove", function(event) {
+      if (event.buttons || event.pointerType === "touch") {
+        moveHeart(event);
+      }
+    });
+
+    function gameLoop(time) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      ctx.strokeStyle = "white";
+      ctx.lineWidth = 3;
+      ctx.strokeRect(2, 2, 316, 236);
+
+      if (!gameOver) {
+        const attackInterval =
+          currentPhase === 1 ? 3000 :
+          currentPhase === 2 ? 2100 : 1300;
+
+        if (time - lastAttack > attackInterval) {
+          bossAttack();
+          lastAttack = time;
+        }
       }
 
-      statusText.textContent = "¡Ataque zigzag!";
-    }
-  }
+      for (let i = projectiles.length - 1; i >= 0; i--) {
+        let p = projectiles[i];
 
-  function drawHeart() {
-    ctx.save();
-    ctx.translate(heart.x, heart.y);
-
-    ctx.fillStyle = "#ff1744";
-    ctx.beginPath();
-    ctx.moveTo(0, 10);
-    ctx.bezierCurveTo(-25, -5, -12, -20, 0, -9);
-    ctx.bezierCurveTo(12, -20, 25, -5, 0, 10);
-    ctx.fill();
-
-    ctx.restore();
-  }
-
-  function draw() {
-    ctx.clearRect(0, 0, 320, 240);
-    ctx.fillStyle = "#050505";
-    ctx.fillRect(0, 0, 320, 240);
-
-    // Estrellas
-    ctx.fillStyle = "#777777";
-    ctx.fillRect(35, 40, 2, 2);
-    ctx.fillRect(270, 70, 2, 2);
-    ctx.fillRect(90, 190, 2, 2);
-    ctx.fillRect(230, 180, 2, 2);
-
-    // Rayos
-    beams.forEach(b => {
-      ctx.fillStyle = "#55ccff";
-      ctx.fillRect(b.x, b.y, b.width, b.height);
-    });
-
-    // Proyectiles
-    projectiles.forEach(p => {
-      ctx.fillStyle = p.color;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-      ctx.fill();
-    });
-
-    drawHeart();
-  }
-
-  function moveHeart(event) {
-    if (gameOver) return;
-
-    const rect = canvas.getBoundingClientRect();
-
-    heart.x = Math.max(
-      15,
-      Math.min(305, (event.clientX - rect.left) * 320 / rect.width)
-    );
-
-    heart.y = Math.max(
-      15,
-      Math.min(225, (event.clientY - rect.top) * 240 / rect.height)
-    );
-
-    draw();
-  }
-
-  canvas.addEventListener("pointerdown", event => {
-    event.preventDefault();
-    canvas.setPointerCapture(event.pointerId);
-    moveHeart(event);
-  });
-
-  canvas.addEventListener("pointermove", event => {
-    if (event.buttons > 0) {
-      event.preventDefault();
-      moveHeart(event);
-    }
-  });
-
-  function loseLife() {
-    lives--;
-    document.getElementById("lives").textContent = lives;
-    statusText.textContent = "¡Impacto! Has perdido una vida.";
-
-    if (lives <= 0) {
-      gameOver = true;
-      statusText.textContent = "¡Fin del combate! Pulsa REINICIAR.";
-    }
-  }
-
-  function update() {
-    // Mover y comprobar proyectiles
-    for (let i = projectiles.length - 1; i >= 0; i--) {
-      const p = projectiles[i];
-
-      if (p.zigzag) {
-        p.x += p.vx * p.direction;
-        p.y += p.vy;
-
-        if (p.x < 10 || p.x > 310) {
-          p.direction *= -1;
-        }
-      } else {
         p.x += p.vx;
         p.y += p.vy;
+
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+
+        const distance = Math.hypot(
+          p.x - heart.x,
+          p.y - heart.y
+        );
+
+        if (distance < p.size + heart.size / 2) {
+          projectiles.splice(i, 1);
+
+          if (!gameOver) {
+            lives--;
+            document.getElementById("lives").textContent =
+              lives;
+
+            if (lives <= 0) {
+              gameOver = true;
+              document.getElementById("message").textContent =
+                "¡FIN DEL COMBATE! Pulsa REINICIAR.";
+            }
+          }
+
+          continue;
+        }
+
+        if (
+          p.x < -20 ||
+          p.x > 340 ||
+          p.y < -20 ||
+          p.y > 260
+        ) {
+          projectiles.splice(i, 1);
+        }
       }
 
-      const dx = p.x - heart.x;
-      const dy = p.y - heart.y;
+      drawHeart();
 
-      if (Math.sqrt(dx * dx + dy * dy) < 15) {
-        projectiles.splice(i, 1);
-        loseLife();
-        if (gameOver) return;
-        continue;
-      }
-
-      if (p.x < -15 || p.x > 335 ||
-          p.y < -15 || p.y > 255) {
-        projectiles.splice(i, 1);
-      }
+      requestAnimationFrame(gameLoop);
     }
 
-    // Mover y comprobar rayos
-    for (let i = beams.length - 1; i >= 0; i--) {
-      const b = beams[i];
-      b.y += b.speed;
-
-      const hit =
-        heart.x + 8 > b.x &&
-        heart.x - 8 < b.x + b.width &&
-        heart.y + 8 > b.y &&
-        heart.y - 8 < b.y + b.height;
-
-      if (hit) {
-        beams.splice(i, 1);
-        loseLife();
-        if (gameOver) return;
-        continue;
-      }
-
-      if (b.y > 250) {
-        beams.splice(i, 1);
-      }
-    }
-  }
-
-  function attackBoss() {
-    if (gameOver || bossHealth <= 0) return;
-
-    bossHealth = Math.max(0, bossHealth - 10);
-
-    document.getElementById("health").style.width =
-      bossHealth + "%";
-
-    document.getElementById("health-number").textContent =
-      bossHealth;
-
-    if (bossHealth === 0) {
-      gameOver = true;
-      statusText.textContent = "¡HAS VENCIDO AL JEFE!";
-    } else {
-      statusText.textContent = "¡Has quitado 10 puntos de vida!";
-    }
-  }
-
-  function resetGame() {
-    bossHealth = 100;
-    lives = 3;
-    projectiles = [];
-    beams = [];
-    gameOver = false;
-    heart.x = 160;
-    heart.y = 190;
-    lastAttack = 0;
-
-    document.getElementById("health").style.width = "100%";
-    document.getElementById("health-number").textContent = "100";
-    document.getElementById("lives").textContent = "3";
-
-    statusText.textContent = "¡El combate ha comenzado!";
-    draw();
-  }
-
-  function gameLoop(time) {
-    if (!gameOver && bossHealth > 0) {
-      // Ataque automático cada 3 segundos
-      if (time - lastAttack > 3000) {
-        bossAttack();
-        lastAttack = time;
-      }
-
-      update();
-    }
-
-    draw();
+    updatePhase();
     requestAnimationFrame(gameLoop);
-  }
-
-  draw();
-  requestAnimationFrame(gameLoop);
-</script>
+  </script>
 </body>
 </html>
