@@ -624,6 +624,60 @@ function closeAllMenus() {
 
 /* MOVIMIENTO DEL CORAZÓN */
 
+/* JOYSTICK VIRTUAL */
+
+const joystick = document.getElementById("joystick");
+const stick = document.getElementById("stick");
+
+let joystickActive = false;
+let joystickX = 0;
+let joystickY = 0;
+
+function updateJoystick(event) {
+  const rect = joystick.getBoundingClientRect();
+
+  const centerX = rect.left + rect.width / 2;
+  const centerY = rect.top + rect.height / 2;
+
+  let dx = event.clientX - centerX;
+  let dy = event.clientY - centerY;
+
+  const maxDistance = 35;
+  const distance = Math.hypot(dx, dy);
+
+  if (distance > maxDistance) {
+    dx = dx / distance * maxDistance;
+    dy = dy / distance * maxDistance;
+  }
+
+  joystickX = dx / maxDistance;
+  joystickY = dy / maxDistance;
+
+  stick.style.left = `calc(50% + ${dx}px)`;
+  stick.style.top = `calc(50% + ${dy}px)`;
+}
+
+joystick.addEventListener("pointerdown", event => {
+  joystickActive = true;
+  joystick.setPointerCapture(event.pointerId);
+  updateJoystick(event);
+});
+
+joystick.addEventListener("pointermove", event => {
+  if (joystickActive) updateJoystick(event);
+});
+
+function stopJoystick() {
+  joystickActive = false;
+  joystickX = 0;
+  joystickY = 0;
+  stick.style.left = "50%";
+  stick.style.top = "50%";
+}
+
+joystick.addEventListener("pointerup", stopJoystick);
+joystick.addEventListener("pointercancel", stopJoystick);
+
 function moveHeart(event) {
   const rect = canvas.getBoundingClientRect();
 
