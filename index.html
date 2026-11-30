@@ -235,7 +235,20 @@ button:active {
   letter-spacing: 4px;
   text-shadow: 3px 3px #8e43c6;
   margin: 0;
+
+  animation: titleIntro 1.5s ease-out;
 }
+
+@keyframes titleIntro {
+  from {
+    opacity: 0;
+    transform: translateY(-35px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
 
 .start-subtitle {
   color: #d7a4ff;
