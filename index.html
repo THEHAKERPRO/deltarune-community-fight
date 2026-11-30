@@ -380,6 +380,19 @@ const ctx = canvas.getContext("2d");
 const joystick = document.getElementById("joystick");
 const stick = document.getElementById("stick");
 
+let gameStarted = false;
+
+function startGame() {
+  gameStarted = true;
+  document.getElementById("startScreen").style.display = "none";
+  document.querySelector(".game").style.display = "block";
+  document.getElementById("joystick").style.display = "block";
+}
+
+function showSettings() {
+  alert("⚙️ CONFIGURACIÓN\n\n¡Próximamente!");
+}
+
 let heart = {
   x: 160,
   y: 190,
