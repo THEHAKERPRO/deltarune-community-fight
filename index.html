@@ -926,7 +926,7 @@ function gameLoop(time) {
   ctx.lineWidth = 3;
   ctx.strokeRect(2, 2, 316, 236);
 
-  if (!gameOver) {
+  if (!gameOver && gameStarted) {
     let moveX = joystickActive ? joystickX : 0;
     let moveY = joystickActive ? joystickY : 0;
 
