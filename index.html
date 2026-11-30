@@ -775,7 +775,14 @@ function resetGame() {
 
 function gameLoop(time) {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
+// Movimiento con joystick
+if (joystickActive && !gameOver) {
+  heart.x += joystickX * 3;
+  heart.y += joystickY * 3;
 
+  heart.x = Math.max(12, Math.min(308, heart.x));
+  heart.y = Math.max(20, Math.min(230, heart.y));
+}
   ctx.strokeStyle = "white";
   ctx.lineWidth = 3;
   ctx.strokeRect(2, 2, 316, 236);
