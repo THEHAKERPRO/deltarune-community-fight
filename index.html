@@ -211,6 +211,74 @@ button:active {
     bottom: 15px;
   }
 }
+
+/* PANTALLA DE INICIO */
+#startScreen {
+  min-height: calc(100vh - 30px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  background: radial-gradient(circle, #35204f 0%, #10091d 70%);
+  border: 3px solid white;
+  padding: 25px 15px;
+  max-width: 500px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.start-title {
+  font-size: clamp(36px, 10vw, 58px);
+  color: white;
+  letter-spacing: 4px;
+  text-shadow: 3px 3px #8e43c6;
+  margin: 0;
+}
+
+.start-subtitle {
+  color: #d7a4ff;
+  letter-spacing: 3px;
+  margin: 0;
+}
+
+.start-description {
+  color: #ddd;
+  margin: 25px 0;
+}
+
+.start-buttons {
+  width: min(280px, 100%);
+  display: grid;
+  gap: 12px;
+}
+
+.start-buttons button {
+  font-family: inherit;
+  font-weight: bold;
+  padding: 16px;
+  border: 2px solid #d7a4ff;
+  background: #171326;
+  color: white;
+  cursor: pointer;
+}
+
+.start-buttons button:hover {
+  background: #563078;
+}
+
+.start-footer {
+  color: #8d829c;
+  font-size: 11px;
+  margin-top: 35px;
+}
+
+/* OCULTAR EL COMBATE HASTA PULSAR JUGAR */
+.game {
+  display: none;
+}
+
 </style>
 </head>
 
