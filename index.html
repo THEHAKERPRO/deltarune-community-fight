@@ -277,9 +277,21 @@ button:active {
   cursor: pointer;
 }
 
-.start-buttons button:hover {
-  background: #563078;
+
+.start-buttons button {
+  transition: all 0.2s ease;
 }
+
+.start-buttons button:hover {
+  background: #8e43c6;
+  transform: scale(1.05);
+  box-shadow: 0 0 15px #b76cff;
+}
+
+.start-buttons button:active {
+  transform: scale(0.96);
+}
+
 
 .start-footer {
   color: #8d829c;
