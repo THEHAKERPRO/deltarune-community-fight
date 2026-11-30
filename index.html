@@ -7,6 +7,33 @@
 <title>DELTARUNE - JEVIL FIGHT</title>
 
 <style>
+
+#joystick {
+  position: fixed;
+  left: 25px;
+  bottom: 25px;
+  width: 120px;
+  height: 120px;
+  border: 3px solid #888;
+  border-radius: 50%;
+  background: #3336;
+  z-index: 1000;
+  touch-action: none;
+}
+
+#stick {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #ddd;
+  border: 2px solid white;
+  pointer-events: none;
+}
+
 * {
   box-sizing: border-box;
 }
