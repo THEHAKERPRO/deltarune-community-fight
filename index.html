@@ -363,6 +363,37 @@ button:active {
 
 </div>
 
+<!-- SELECCION DE JEFES -->
+
+<div id="bossSelect" class="hidden">
+
+  <h1>SELECCIONAR JEFE</h1>
+
+  <div class="boss-selection">
+
+    <button class="boss-card" onclick="startBoss('jevil')">
+      <img
+        src="https://raw.githubusercontent.com/THEHAKERPRO/deltarune-community-fight/main/IMG_2691.png"
+        alt="Jevil"
+      >
+      <span>JEVIL</span>
+      <small>DISPONIBLE</small>
+    </button>
+
+    <button class="boss-card locked" disabled>
+      <span class="question-mark">?</span>
+      <span>???</span>
+      <small>PRÓXIMAMENTE</small>
+    </button>
+
+  </div>
+
+  <button onclick="backToMainMenu()">
+    VOLVER
+  </button>
+
+</div>
+
 <!-- COMBATE -->
 
 <div class="game">
