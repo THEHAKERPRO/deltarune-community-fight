@@ -317,10 +317,24 @@ button:active {
     UNA NUEVA AVENTURA TE ESPERA...
   </p>
 
-  <div class="start-buttons">
-    <button onclick="startGame()">▶ JUGAR</button>
-    <button onclick="showSettings()">⚙ CONFIGURACIÓN</button>
-  </div>
+  
+<div class="start-buttons">
+  <button onclick="startGame()">
+    <span class="menu-cursor">★</span>
+    JUGAR
+  </button>
+
+  <button onclick="showSettings()">
+    <span class="menu-cursor">★</span>
+    CONFIGURACIÓN
+  </button>
+
+  <button onclick="alert('CRÉDITOS próximamente')">
+    <span class="menu-cursor">★</span>
+    CRÉDITOS
+  </button>
+</div>
+
 
   <p class="start-footer">
     FAN GAME - COMMUNITY EDITION
