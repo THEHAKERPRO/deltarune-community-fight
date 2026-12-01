@@ -261,6 +261,18 @@ button:active {
   margin: 25px 0;
 }
 
+
+.start-subtitle {
+  color: #d7a4ff;
+  letter-spacing: 3px;
+  margin: 0;
+}
+
+.start-description {
+  color: #ddd;
+  margin: 25px 0;
+}
+
 .start-buttons {
   width: min(280px, 100%);
   display: grid;
@@ -268,29 +280,42 @@ button:active {
 }
 
 .start-buttons button {
+  position: relative;
+  width: 100%;
+  padding: 14px 18px 14px 42px;
+  background: #000;
+  color: #fff;
+  border: 3px solid #fff;
+  border-radius: 0;
   font-family: inherit;
+  font-size: 17px;
   font-weight: bold;
-  padding: 16px;
-  border: 2px solid #d7a4ff;
-  background: #171326;
-  color: white;
+  text-align: left;
   cursor: pointer;
+  transition: color 0.15s, background 0.15s;
 }
 
-
-.start-buttons button {
-  transition: all 0.2s ease;
+.menu-cursor {
+  position: absolute;
+  left: 12px;
+  color: #ffff00;
+  opacity: 0;
+  transition: opacity 0.15s;
 }
 
 .start-buttons button:hover {
-  background: #8e43c6;
-  transform: scale(1.05);
-  box-shadow: 0 0 15px #b76cff;
+  color: #ffff00;
+  background: #171326;
+}
+
+.start-buttons button:hover .menu-cursor {
+  opacity: 1;
 }
 
 .start-buttons button:active {
   transform: scale(0.96);
 }
+
 
 
 .start-footer {
