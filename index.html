@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DELTARUNE - JEVIL FIGHT</title>
+<title>DELTARUNE COMMUNITY FIGHT</title>
 
 <style>
 * {
@@ -21,6 +21,7 @@ body {
 }
 
 .game {
+  display: none;
   max-width: 500px;
   margin: auto;
   padding-bottom: 145px;
@@ -174,9 +175,116 @@ button:active {
   color: #c9bfd8;
 }
 
+/* PANTALLA DE INICIO */
+
+#startScreen {
+  min-height: calc(100vh - 30px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  background: radial-gradient(circle, #35204f 0%, #10091d 70%);
+  border: 3px solid white;
+  padding: 25px 15px;
+  max-width: 500px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.start-title {
+  font-size: clamp(36px, 10vw, 58px);
+  color: white;
+  letter-spacing: 4px;
+  text-shadow: 3px 3px #8e43c6;
+  margin: 0;
+  animation: titleIntro 1.5s ease-out;
+}
+
+@keyframes titleIntro {
+  from {
+    opacity: 0;
+    transform: translateY(-35px) scale(.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.start-subtitle {
+  color: #d7a4ff;
+  letter-spacing: 3px;
+  margin: 0;
+}
+
+.start-description {
+  color: #ddd;
+  margin: 25px 0;
+}
+
+.start-buttons {
+  width: min(280px, 100%);
+  display: grid;
+  gap: 12px;
+}
+
+.start-buttons button {
+  position: relative;
+  width: 100%;
+  padding: 14px 18px 14px 42px;
+  background: #000;
+  color: white;
+  border: 3px solid white;
+  border-radius: 0;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: bold;
+  text-align: left;
+  cursor: pointer;
+  transition: color .15s, background .15s;
+}
+
+.menu-cursor {
+  position: absolute;
+  left: 12px;
+  color: #ffff00;
+  opacity: 0;
+  transition: opacity .15s;
+}
+
+.start-buttons button.selected {
+  color: #ffff00;
+  background: #171326;
+}
+
+.start-buttons button.selected .menu-cursor {
+  opacity: 1;
+}
+
+.start-buttons button:hover {
+  color: #ffff00;
+  background: #171326;
+}
+
+.start-buttons button:hover .menu-cursor {
+  opacity: 1;
+}
+
+.start-buttons button:active {
+  transform: scale(.96);
+}
+
+.start-footer {
+  color: #8d829c;
+  font-size: 11px;
+  margin-top: 35px;
+}
+
 /* JOYSTICK */
 
 #joystick {
+  display: none;
   position: fixed;
   left: 25px;
   bottom: 25px;
@@ -211,160 +319,51 @@ button:active {
     bottom: 15px;
   }
 }
-
-/* PANTALLA DE INICIO */
-#startScreen {
-  min-height: calc(100vh - 30px);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 12px;
-  box-sizing: border-box;
-  background: radial-gradient(circle, #35204f 0%, #10091d 70%);
-  border: 3px solid white;
-  padding: 25px 15px;
-  max-width: 500px;
-  margin: 0 auto;
-  text-align: center;
-}
-
-.start-title {
-  font-size: clamp(36px, 10vw, 58px);
-  color: white;
-  letter-spacing: 4px;
-  text-shadow: 3px 3px #8e43c6;
-  margin: 0;
-
-  animation: titleIntro 1.5s ease-out;
-}
-
-@keyframes titleIntro {
-  from {
-    opacity: 0;
-    transform: translateY(-35px) scale(0.9);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-
-
-.start-subtitle {
-  color: #d7a4ff;
-  letter-spacing: 3px;
-  margin: 0;
-}
-
-.start-description {
-  color: #ddd;
-  margin: 25px 0;
-}
-
-
-.start-subtitle {
-  color: #d7a4ff;
-  letter-spacing: 3px;
-  margin: 0;
-}
-
-.start-description {
-  color: #ddd;
-  margin: 25px 0;
-}
-
-.start-buttons {
-  width: min(280px, 100%);
-  display: grid;
-  gap: 12px;
-}
-
-.start-buttons button {
-  position: relative;
-  width: 100%;
-  padding: 14px 18px 14px 42px;
-  background: #000;
-  color: #fff;
-  border: 3px solid #fff;
-  border-radius: 0;
-  font-family: inherit;
-  font-size: 17px;
-  font-weight: bold;
-  text-align: left;
-  cursor: pointer;
-  transition: color 0.15s, background 0.15s;
-}
-
-.menu-cursor {
-  position: absolute;
-  left: 12px;
-  color: #ffff00;
-  opacity: 0;
-  transition: opacity 0.15s;
-}
-
-.start-buttons button:hover {
-  color: #ffff00;
-  background: #171326;
-}
-
-.start-buttons button:hover .menu-cursor {
-  opacity: 1;
-}
-
-.start-buttons button:active {
-  transform: scale(0.96);
-}
-
-
-
-.start-footer {
-  color: #8d829c;
-  font-size: 11px;
-  margin-top: 35px;
-}
-
-/* OCULTAR EL COMBATE HASTA PULSAR JUGAR */
-.game {
-  display: none;
-}
-
 </style>
 </head>
 
 <body>
 
+<!-- MENU PRINCIPAL -->
+
 <div id="startScreen">
+
   <h1 class="start-title">DELTARUNE</h1>
-  <h2 class="start-subtitle">COMMUNITY FIGHT</h2>
+
+  <h2 class="start-subtitle">
+    COMMUNITY FIGHT
+  </h2>
 
   <p class="start-description">
     UNA NUEVA AVENTURA TE ESPERA...
   </p>
 
-  
-<div class="start-buttons">
-  <button onclick="startGame()">
-    <span class="menu-cursor">★</span>
-    JUGAR
-  </button>
+  <div class="start-buttons">
 
-  <button onclick="showSettings()">
-    <span class="menu-cursor">★</span>
-    CONFIGURACIÓN
-  </button>
+    <button onclick="startGame()">
+      <span class="menu-cursor">▶</span>
+      JUGAR
+    </button>
 
-  <button onclick="alert('CRÉDITOS próximamente')">
-    <span class="menu-cursor">★</span>
-    CRÉDITOS
-  </button>
-</div>
+    <button onclick="showSettings()">
+      <span class="menu-cursor">▶</span>
+      CONFIGURACIÓN
+    </button>
 
+    <button onclick="showCredits()">
+      <span class="menu-cursor">▶</span>
+      CRÉDITOS
+    </button>
+
+  </div>
 
   <p class="start-footer">
     FAN GAME - COMMUNITY EDITION
   </p>
+
 </div>
+
+<!-- COMBATE -->
 
 <div class="game">
 
@@ -405,6 +404,7 @@ button:active {
 
 <div id="fightGame" class="hidden">
   <h3>¡ATACA A JEVIL!</h3>
+
   <p class="small">
     Pulsa cuando la marca roja esté cerca del centro.
   </p>
@@ -433,11 +433,15 @@ button:active {
 </div>
 
 <!-- JOYSTICK -->
+
 <div id="joystick">
   <div id="stick"></div>
 </div>
 
 <script>
+
+/* REFERENCIAS */
+
 const canvas = document.getElementById("arena");
 const ctx = canvas.getContext("2d");
 
@@ -446,66 +450,143 @@ const stick = document.getElementById("stick");
 
 let gameStarted = false;
 
-const menuButtons = document.querySelectorAll(".start-buttons button");
-let selectedMenu = 0;
+/* SELECTOR DEL MENU */
 
-const menuMoveSound = new Audio(
-  "https://cdn.jsdelivr.net/gh/jherr/music-files@main/click.mp3"
+const menuButtons = document.querySelectorAll(
+  ".start-buttons button"
 );
 
-menuMoveSound.volume = 0.35;
+let selectedMenu = 0;
+
+/* SONIDO RETRO SIN ARCHIVOS EXTERNOS */
+
+let audioContext = null;
 
 function playMenuSound() {
-  menuMoveSound.currentTime = 0;
-  menuMoveSound.play().catch(() => {});
+  const AudioContextClass =
+    window.AudioContext || window.webkitAudioContext;
+
+  if (!AudioContextClass) return;
+
+  if (!audioContext) {
+    audioContext = new AudioContextClass();
+  }
+
+  if (audioContext.state === "suspended") {
+    audioContext.resume();
+  }
+
+  const oscillator = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+
+  const now = audioContext.currentTime;
+
+  oscillator.type = "square";
+  oscillator.frequency.setValueAtTime(660, now);
+
+  gain.gain.setValueAtTime(0.045, now);
+  gain.gain.exponentialRampToValueAtTime(
+    0.001,
+    now + 0.08
+  );
+
+  oscillator.connect(gain);
+  gain.connect(audioContext.destination);
+
+  oscillator.start(now);
+  oscillator.stop(now + 0.08);
 }
+
+/* ACTUALIZAR SELECCION */
 
 function updateMenuSelection() {
   menuButtons.forEach((button, index) => {
-    const cursor = button.querySelector(".menu-cursor");
-    cursor.style.opacity = index === selectedMenu ? "1" : "0";
+    button.classList.toggle(
+      "selected",
+      index === selectedMenu
+    );
   });
 }
+
+/* CLIC EN OPCIONES */
 
 menuButtons.forEach((button, index) => {
   button.addEventListener("click", () => {
     selectedMenu = index;
     updateMenuSelection();
+    playMenuSound();
   });
 });
 
-document.addEventListener("keydown", (event) => {
-  if (document.getElementById("startScreen").style.display === "none") {
+/* CONTROLES DEL MENU */
+
+document.addEventListener("keydown", event => {
+
+  if (
+    document.getElementById("startScreen").style.display === "none"
+  ) {
     return;
   }
 
   if (event.key === "ArrowDown") {
-    selectedMenu = (selectedMenu + 1) % menuButtons.length;
+    event.preventDefault();
+
+    selectedMenu =
+      (selectedMenu + 1) % menuButtons.length;
+
     updateMenuSelection();
+    playMenuSound();
   }
 
   if (event.key === "ArrowUp") {
-    selectedMenu = (selectedMenu - 1 + menuButtons.length) % menuButtons.length;
+    event.preventDefault();
+
+    selectedMenu =
+      (selectedMenu - 1 + menuButtons.length) %
+      menuButtons.length;
+
     updateMenuSelection();
+    playMenuSound();
   }
 
   if (event.key === "Enter") {
+    event.preventDefault();
     menuButtons[selectedMenu].click();
   }
 });
 
 updateMenuSelection();
 
+/* BOTONES PRINCIPALES */
+
 function startGame() {
   gameStarted = true;
+
+  lastAttack = performance.now();
+
   document.getElementById("startScreen").style.display = "none";
+
   document.querySelector(".game").style.display = "block";
-  document.getElementById("joystick").style.display = "block";
+
+  joystick.style.display = "block";
 }
 
 function showSettings() {
-  alert("⚙️ CONFIGURACIÓN\n\n¡Próximamente!");
+  alert(
+    "CONFIGURACIÓN\n\n" +
+    "Opciones adicionales próximamente."
+  );
 }
+
+function showCredits() {
+  alert(
+    "DELTARUNE COMMUNITY FIGHT\n\n" +
+    "Un fan game creado por la comunidad.\n" +
+    "Inspirado en DELTARUNE."
+  );
+}
+
+/* VARIABLES DEL COMBATE */
 
 let heart = {
   x: 160,
@@ -558,8 +639,11 @@ function updateJoystick(event) {
 
 joystick.addEventListener("pointerdown", event => {
   event.preventDefault();
+
   joystickActive = true;
+
   joystick.setPointerCapture(event.pointerId);
+
   updateJoystick(event);
 });
 
@@ -574,6 +658,7 @@ function stopJoystick() {
   joystickActive = false;
   joystickX = 0;
   joystickY = 0;
+
   stick.style.left = "50%";
   stick.style.top = "50%";
 }
@@ -581,14 +666,16 @@ function stopJoystick() {
 joystick.addEventListener("pointerup", stopJoystick);
 joystick.addEventListener("pointercancel", stopJoystick);
 
-/* TECLADO */
+/* TECLADO DEL COMBATE */
 
 const keys = {};
 
 window.addEventListener("keydown", event => {
   if ([
-    "ArrowUp", "ArrowDown",
-    "ArrowLeft", "ArrowRight"
+    "ArrowUp",
+    "ArrowDown",
+    "ArrowLeft",
+    "ArrowRight"
   ].includes(event.key)) {
     event.preventDefault();
     keys[event.key] = true;
@@ -619,7 +706,9 @@ function updatePhase() {
 }
 
 function updateHealth() {
-  document.getElementById("healthText").textContent = bossHealth;
+  document.getElementById("healthText").textContent =
+    bossHealth;
+
   document.getElementById("healthBar").style.width =
     bossHealth + "%";
 }
@@ -633,7 +722,9 @@ function drawHeart() {
 
 /* PROYECTILES */
 
-function addProjectile(x, y, vx, vy, size = 6, type = "spade") {
+function addProjectile(
+  x, y, vx, vy, size = 6, type = "spade"
+) {
   const multiplier =
     currentPhase === 1 ? 1 :
     currentPhase === 2 ? 1.4 : 1.8;
@@ -787,18 +878,25 @@ function strike() {
 
   if (distance <= 5) {
     damage = 30;
+
     document.getElementById("fightMessage").textContent =
       "¡GOLPE PERFECTO! Daño: 30";
+
   } else if (distance <= 15) {
     damage = 20;
+
     document.getElementById("fightMessage").textContent =
       "¡BUEN GOLPE! Daño: 20";
+
   } else if (distance <= 30) {
     damage = 10;
+
     document.getElementById("fightMessage").textContent =
       "Golpe normal. Daño: 10";
+
   } else {
     damage = 3;
+
     document.getElementById("fightMessage").textContent =
       "¡CASI FALLAS! Daño: 3";
   }
@@ -816,6 +914,7 @@ function strike() {
 
 function cancelFight() {
   fightActive = false;
+
   cancelAnimationFrame(fightAnimation);
 
   document.getElementById("fightGame").classList.add("hidden");
@@ -917,6 +1016,7 @@ function closeSubmenu() {
 
 function closeAllMenus() {
   fightActive = false;
+
   cancelAnimationFrame(fightAnimation);
 
   document.getElementById("menu").classList.add("hidden");
@@ -924,7 +1024,7 @@ function closeAllMenus() {
   document.getElementById("fightGame").classList.add("hidden");
 }
 
-/* MOVIMIENTO TÁCTIL EN EL ARENA */
+/* MOVIMIENTO TACTIL */
 
 function moveHeart(event) {
   const rect = canvas.getBoundingClientRect();
@@ -978,6 +1078,7 @@ function drawProjectile(p) {
 
   if (p.type === "diamond") {
     ctx.fillStyle = "#e64cff";
+
     ctx.beginPath();
     ctx.moveTo(0, -p.size);
     ctx.lineTo(p.size, 0);
@@ -1002,7 +1103,7 @@ function resetGame() {
   heart.x = 160;
   heart.y = 190;
 
-  lastAttack = 0;
+  lastAttack = performance.now();
   potions = 2;
 
   stopJoystick();
@@ -1088,7 +1189,7 @@ function gameLoop(time) {
     if (distance < p.size + heart.size / 2) {
       projectiles.splice(i, 1);
 
-      if (!gameOver) {
+      if (!gameOver && gameStarted) {
         lives--;
 
         document.getElementById("lives").textContent = lives;
@@ -1122,8 +1223,11 @@ function gameLoop(time) {
   requestAnimationFrame(gameLoop);
 }
 
+/* INICIALIZAR */
+
 updatePhase();
 updateHealth();
+
 requestAnimationFrame(gameLoop);
 
 </script>
