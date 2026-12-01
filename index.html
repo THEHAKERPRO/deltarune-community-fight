@@ -456,6 +456,13 @@ function updateMenuSelection() {
   });
 }
 
+menuButtons.forEach((button, index) => {
+  button.addEventListener("click", () => {
+    selectedMenu = index;
+    updateMenuSelection();
+  });
+});
+
 document.addEventListener("keydown", (event) => {
   if (document.getElementById("startScreen").style.display === "none") {
     return;
