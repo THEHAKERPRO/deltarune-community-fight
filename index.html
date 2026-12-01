@@ -449,6 +449,17 @@ let gameStarted = false;
 const menuButtons = document.querySelectorAll(".start-buttons button");
 let selectedMenu = 0;
 
+const menuMoveSound = new Audio(
+  "https://cdn.jsdelivr.net/gh/jherr/music-files@main/click.mp3"
+);
+
+menuMoveSound.volume = 0.35;
+
+function playMenuSound() {
+  menuMoveSound.currentTime = 0;
+  menuMoveSound.play().catch(() => {});
+}
+
 function updateMenuSelection() {
   menuButtons.forEach((button, index) => {
     const cursor = button.querySelector(".menu-cursor");
