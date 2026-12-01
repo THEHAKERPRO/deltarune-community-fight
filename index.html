@@ -446,6 +446,38 @@ const stick = document.getElementById("stick");
 
 let gameStarted = false;
 
+const menuButtons = document.querySelectorAll(".start-buttons button");
+let selectedMenu = 0;
+
+function updateMenuSelection() {
+  menuButtons.forEach((button, index) => {
+    const cursor = button.querySelector(".menu-cursor");
+    cursor.style.opacity = index === selectedMenu ? "1" : "0";
+  });
+}
+
+document.addEventListener("keydown", (event) => {
+  if (document.getElementById("startScreen").style.display === "none") {
+    return;
+  }
+
+  if (event.key === "ArrowDown") {
+    selectedMenu = (selectedMenu + 1) % menuButtons.length;
+    updateMenuSelection();
+  }
+
+  if (event.key === "ArrowUp") {
+    selectedMenu = (selectedMenu - 1 + menuButtons.length) % menuButtons.length;
+    updateMenuSelection();
+  }
+
+  if (event.key === "Enter") {
+    menuButtons[selectedMenu].click();
+  }
+});
+
+updateMenuSelection();
+
 function startGame() {
   gameStarted = true;
   document.getElementById("startScreen").style.display = "none";
