@@ -670,17 +670,30 @@ updateMenuSelection();
 
 /* BOTONES PRINCIPALES */
 
+
 function startGame() {
-  gameStarted = true;
-
-  lastAttack = performance.now();
-
   document.getElementById("startScreen").style.display = "none";
-
-  document.querySelector(".game").style.display = "block";
-
-  joystick.style.display = "block";
+  document.getElementById("bossSelect").classList.remove("hidden");
 }
+
+function backToMainMenu() {
+  document.getElementById("bossSelect").classList.add("hidden");
+  document.getElementById("startScreen").style.display = "flex";
+}
+
+function startBoss(boss) {
+  if (boss === "jevil") {
+    document.getElementById("bossSelect").classList.add("hidden");
+
+    gameStarted = true;
+    gameOver = false;
+    lastAttack = performance.now();
+
+    document.querySelector(".game").style.display = "block";
+    document.getElementById("joystick").style.display = "block";
+  }
+}
+
 
 function showSettings() {
   alert(
