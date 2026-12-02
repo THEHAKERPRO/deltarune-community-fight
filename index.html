@@ -562,6 +562,59 @@ const stick = document.getElementById("stick");
 
 let gameStarted = false;
 
+/* ANIMACION DE JEVIL */
+
+const jevilSheet = new Image();
+
+jevilSheet.src =
+  "https://raw.githubusercontent.com/THEHAKERPRO/deltarune-community-fight/main/jevil_spritesheet.png";
+
+// Tres fotogramas de la primera fila
+const jevilFrames = [
+  { x: 0,   y: 16, w: 176, h: 164 },
+  { x: 176, y: 16, w: 176, h: 164 },
+  { x: 352, y: 16, w: 176, h: 164 }
+];
+
+let jevilFrame = 0;
+let jevilLastFrame = 0;
+
+function drawJevil(canvasId) {
+  const spriteCanvas = document.getElementById(canvasId);
+
+  if (!spriteCanvas || !jevilSheet.complete ||
+      !jevilSheet.naturalWidth) return;
+
+  const spriteCtx = spriteCanvas.getContext("2d");
+  const frame = jevilFrames[jevilFrame];
+
+  spriteCtx.clearRect(
+    0, 0, spriteCanvas.width, spriteCanvas.height
+  );
+
+  spriteCtx.imageSmoothingEnabled = false;
+
+  spriteCtx.drawImage(
+    jevilSheet,
+    frame.x, frame.y, frame.w, frame.h,
+    5, 5, 135, 135
+  );
+}
+
+function animateJevil(time) {
+  if (time - jevilLastFrame >= 180) {
+    jevilFrame = (jevilFrame + 1) % jevilFrames.length;
+    jevilLastFrame = time;
+  }
+
+  drawJevil("jevilCardSprite");
+  drawJevil("jevilBattleSprite");
+
+  requestAnimationFrame(animateJevil);
+}
+
+requestAnimationFrame(animateJevil);
+
 /* SELECTOR DEL MENU */
 
 const menuButtons = document.querySelectorAll(
