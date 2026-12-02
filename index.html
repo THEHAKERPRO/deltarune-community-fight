@@ -778,7 +778,10 @@ let currentPhase = 1;
 let projectiles = [];
 let lastAttack = 0;
 let gameOver = false;
-
+let battleTurn = "player";
+let enemyTurnActive = false;
+let enemyTurnDuration = 5000;
+let enemyTurnStart = 0;
 let markerPosition = 0;
 let markerDirection = 1;
 let fightAnimation = null;
